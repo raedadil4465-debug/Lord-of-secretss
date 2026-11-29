@@ -22,3 +22,35 @@ anchors_preset = 0
 offset_right = 1151.0
 offset_bottom = 650.0
 script = ExtResource("1_0fbet")
+
+[node name="MarginContainer" type="MarginContainer" parent="Annotation" unique_id=707048717]
+layout_mode = 0
+offset_right = 151.0
+offset_bottom = 40.0
+
+[node name="PanelContainer" type="PanelContainer" parent="Annotation/MarginContainer" unique_id=39072790]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Annotation/MarginContainer/PanelContainer" unique_id=482298291]
+layout_mode = 2
+
+[node name="Line" type="Button" parent="Annotation/MarginContainer/PanelContainer/HBoxContainer" unique_id=864851455]
+layout_mode = 2
+text = "LINE"
+
+[node name="Circle" type="Button" parent="Annotation/MarginContainer/PanelContainer/HBoxContainer" unique_id=464751609]
+layout_mode = 2
+text = "CIRLCE"
+
+[node name="Button" type="Button" parent="Annotation/MarginContainer/PanelContainer/HBoxContainer" unique_id=1924734300]
+layout_mode = 2
+text = "ERASER"
+
+[node name="Button2" type="Button" parent="Annotation/MarginContainer/PanelContainer/HBoxContainer" unique_id=1175951263]
+layout_mode = 2
+text = "PENCIL"
+
+[connection signal="pressed" from="Annotation/MarginContainer/PanelContainer/HBoxContainer/Line" to="Annotation" method="pick_tool" binds= ["LINE"]]
+[connection signal="pressed" from="Annotation/MarginContainer/PanelContainer/HBoxContainer/Circle" to="Annotation" method="pick_tool" binds= ["CIRCLE"]]
+[connection signal="pressed" from="Annotation/MarginContainer/PanelContainer/HBoxContainer/Button" to="Annotation" method="pick_tool" binds= ["ERASER"]]
+[connection signal="pressed" from="Annotation/MarginContainer/PanelContainer/HBoxContainer/Button2" to="Annotation" method="pick_tool" binds= ["PENCIL"]]
