@@ -17,20 +17,30 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+GameState="*uid://ktiaos3iyhgk"
 Dialogic="*uid://oqvwoemacg6g"
 
 [dialogic]
 
 directories/dch_directory={
+"Alissa": "res://Alissa.dch",
 "Ferris": "res://Ferris.dch"
 }
 directories/dtl_directory={
+"Melissa_1": "res://Melissa_1.dtl",
+"book": "res://book.dtl",
 "timeline": "res://timeline.dtl"
 }
 glossary/default_case_sensitive=true
 layout/style_list=[]
 layout/default_style="Default"
-variables={}
+variables={
+"clue_book": false,
+"clue_mirror": false,
+"gun_picked": false,
+"melissa_1": false,
+"melissa_done": false
+}
 text/letter_speed=0.01
 text/initial_text_reveal_skippable=true
 text/text_reveal_skip_delay=0.1

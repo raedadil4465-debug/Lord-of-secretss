@@ -1,0 +1,7 @@
+Alissa: "Ferris...?"
+Alissa: 	"Is everything okay? Who are you talking to?"
+- Say nothing and obscure her vision
+- "No one, i just slipped"
+Alissa: "Be careful okay? I'm going for class could you go and buy some bread? Here's some money"
+Ferris: 	"Okay, stay safe"
+set {melissa_done} = true

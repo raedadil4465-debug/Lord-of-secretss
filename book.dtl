@@ -1,0 +1,14 @@
+Ferris: A book? It has blood on it.
+- Look Elsewhere
+- Take a closer look at the pages
+	"Everyone will Die including me"
+	[wait time="1.0" skippable="true"]
+	Ferris: ....
+	\-At the corner of your eye you spot an open drawer
+	- Search through it
+		\-You see a vintage yet luxurious looking brass gun, completely ou of place with all but 1 shell loaded
+		- Leave it as it is
+			set {clue_book} = true
+		- pick it up
+			set {clue_book} = true
+			set {gun_picked} = true
