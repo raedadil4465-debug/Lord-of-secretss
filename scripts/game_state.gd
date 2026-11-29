@@ -1,5 +1,5 @@
 extends Node
-
+var journal_open := false
 var melissa_started := false
 func _ready() -> void:
 	Dialogic.timeline_ended.connect(_on_timeline_ended)
@@ -21,3 +21,8 @@ func _on_timeline_ended() -> void:
 		if alissa:
 			alissa.visible=true
 			
+func has_clue(id: String) -> bool:
+	return Dialogic.VAR.get_variable("clue_" + id) == true
+
+func is_busy() -> bool:
+	return Dialogic.current_timeline != null

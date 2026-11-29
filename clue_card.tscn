@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cwbb65akgunsc"]
+
+[ext_resource type="Script" uid="uid://bd825okrtlnf4" path="res://clue_card.gd" id="1_lr38h"]
+
+[node name="ClueCard" type="Button" unique_id=1761702070]
+custom_minimum_size = Vector2(200, 120)
+offset_right = 8.0
+offset_bottom = 8.0
+toggle_mode = true
+script = ExtResource("1_lr38h")

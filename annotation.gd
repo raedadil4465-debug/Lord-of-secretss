@@ -12,11 +12,16 @@ var data: Dictionary = {'lines': [], 'circles':[], 'pencils': []}
 func _ready() -> void:
 	pick_tool('LINE')
 	
-func pick_tool(tool_code:String):
-	current_tool = Tool.get(tool_code)
+func pick_tool(tool_code: String) -> void:
+	current_tool = Tool.get(tool_code, Tool.LINE)
 
 func _input(event: InputEvent) -> void:
-	var p = get_global_mouse_position()
+	if not is_visible_in_tree():
+		return
+	if event is InputEventMouseButton and event.pressed:
+		if get_viewport().gui_get_hovered_control() is BaseButton:
+			return
+	var p = get_local_mouse_position()
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		drawing = event.is_pressed()
 		if drawing:

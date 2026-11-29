@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://blvxwke0kukjr"]
+
+[ext_resource type="Script" uid="uid://cxxtgjs33isls" path="res://conclusion_entry.gd" id="1_por5t"]
+
+[node name="ConclusionEntry" type="VBoxContainer" unique_id=1865711811]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_por5t")
+
+[node name="Title" type="Label" parent="." unique_id=688481508]
+layout_mode = 2
+
+[node name="Body" type="Label" parent="." unique_id=447971929]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+autowrap_mode = 3

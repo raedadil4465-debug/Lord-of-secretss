@@ -1,32 +1,55 @@
 [gd_scene format=3 uid="uid://bnyte0hgk2mtj"]
 
 [ext_resource type="Script" uid="uid://vdyav8dxbhph" path="res://annotation.gd" id="1_0fbet"]
+[ext_resource type="Script" uid="uid://br1mtgu1l81ys" path="res://journal.gd" id="1_62e2m"]
+[ext_resource type="Theme" uid="uid://c1qfd5bs337fw" path="res://journal_theme.tres" id="1_kbped"]
+[ext_resource type="Texture2D" uid="uid://c5cgvug24cifb" path="res://resources/town-map/lpc-victorian-buildings/dariuszsankowski-notepad-1130743.jpg" id="2_qtu10"]
+[ext_resource type="PackedScene" uid="uid://cwbb65akgunsc" path="res://clue_card.tscn" id="4_fj5cn"]
 
-[node name="Control" type="Control" unique_id=942262998]
+[node name="Journal" type="Control" unique_id=942262998]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_kbped")
+script = ExtResource("1_62e2m")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=60221915]
-layout_mode = 0
-offset_left = 145.0
-offset_top = 59.0
-offset_right = 1050.0
-offset_bottom = 593.0
+[node name="Background" type="TextureRect" parent="." unique_id=60221915]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_qtu10")
+expand_mode = 1
+
+[node name="Strings" type="Control" parent="." unique_id=1469415989]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
 
 [node name="Annotation" type="Control" parent="." unique_id=83681083]
-anchors_preset = 0
-offset_right = 1151.0
-offset_bottom = 650.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_0fbet")
 
 [node name="MarginContainer" type="MarginContainer" parent="Annotation" unique_id=707048717]
-layout_mode = 0
-offset_right = 151.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 248.0
+grow_vertical = 0
 
 [node name="PanelContainer" type="PanelContainer" parent="Annotation/MarginContainer" unique_id=39072790]
 layout_mode = 2
@@ -49,6 +72,77 @@ text = "ERASER"
 [node name="Button2" type="Button" parent="Annotation/MarginContainer/PanelContainer/HBoxContainer" unique_id=1175951263]
 layout_mode = 2
 text = "PENCIL"
+
+[node name="CluesContainer" type="Control" parent="." unique_id=358837655]
+anchors_preset = 0
+offset_left = 45.0
+offset_top = 43.0
+offset_right = 730.0
+offset_bottom = 430.0
+mouse_filter = 2
+
+[node name="ClueCard" parent="CluesContainer" unique_id=1761702070 instance=ExtResource("4_fj5cn")]
+layout_mode = 0
+offset_left = 57.0
+offset_top = 230.0
+offset_right = 257.0
+offset_bottom = 350.0
+rotation = 0.49741885
+pivot_offset = Vector2(0.05, 0.5)
+text = "The Strange Note on 
+that  journal
+what could it mean?"
+clue_id = "book"
+
+[node name="ClueCard2" parent="CluesContainer" unique_id=614796016 instance=ExtResource("4_fj5cn")]
+layout_mode = 0
+rotation = -0.24958208
+text = "That gun with a bullet
+missing and blood on the floor"
+clue_id = "gun"
+
+[node name="ClueCard3" parent="CluesContainer" unique_id=901154337 instance=ExtResource("4_fj5cn")]
+layout_mode = 0
+offset_left = 335.0
+offset_top = 122.0
+offset_right = 535.0
+offset_bottom = 242.0
+rotation = -0.42760566
+offset_transform_rotation = 1.2915436
+text = "The healing wound on 
+the side of my temple"
+clue_id = "mirror"
+
+[node name="ConclusionsPanel" type="PanelContainer" parent="." unique_id=364445419]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -340.0
+offset_top = 26.0
+grow_horizontal = 0
+grow_vertical = 2
+pivot_offset = Vector2(80, 0)
+
+[node name="Vbox" type="VBoxContainer" parent="ConclusionsPanel" unique_id=884231844]
+layout_mode = 2
+
+[node name="Heading" type="Label" parent="ConclusionsPanel/Vbox" unique_id=1251685056]
+layout_mode = 2
+
+[node name="EmptyLabel" type="Label" parent="ConclusionsPanel/Vbox" unique_id=673651496]
+layout_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="ConclusionsPanel/Vbox" unique_id=92141880]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Entries" type="VBoxContainer" parent="ConclusionsPanel/Vbox/Scroll" unique_id=1589078438]
+layout_mode = 2
+size_flags_horizontal = 3
 
 [connection signal="pressed" from="Annotation/MarginContainer/PanelContainer/HBoxContainer/Line" to="Annotation" method="pick_tool" binds= ["LINE"]]
 [connection signal="pressed" from="Annotation/MarginContainer/PanelContainer/HBoxContainer/Circle" to="Annotation" method="pick_tool" binds= ["CIRCLE"]]
