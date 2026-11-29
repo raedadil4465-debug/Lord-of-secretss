@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bnyte0hgk2mtj"]
+
+[ext_resource type="Script" uid="uid://vdyav8dxbhph" path="res://annotation.gd" id="1_0fbet"]
+
+[node name="Control" type="Control" unique_id=942262998]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=60221915]
+layout_mode = 0
+offset_left = 145.0
+offset_top = 59.0
+offset_right = 1050.0
+offset_bottom = 593.0
+
+[node name="Annotation" type="Control" parent="." unique_id=83681083]
+anchors_preset = 0
+offset_right = 1151.0
+offset_bottom = 650.0
+script = ExtResource("1_0fbet")
