@@ -24,6 +24,7 @@
 [ext_resource type="Texture2D" uid="uid://cww7nhx28egaq" path="res://resources/GravewoodManor_Lite/PNG/16/props/tea_table.png" id="21_jg3vr"]
 [ext_resource type="Texture2D" uid="uid://bsmpujoqdumyy" path="res://resources/town-map/lpc-victorian-buildings/pixel-art-book-icon-for-game-development-free-vector-removebg-preview.png" id="23_vndsm"]
 [ext_resource type="Texture2D" uid="uid://cni60p6444c64" path="res://icon.svg" id="24_f3ja0"]
+[ext_resource type="PackedScene" uid="uid://bnyte0hgk2mtj" path="res://control.tscn" id="25_7rl8g"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pwon3"]
 radius = 22.0
@@ -56139,3 +56140,9 @@ z_index = -1
 position = Vector2(84, 15)
 scale = Vector2(0.1640625, 0.1875)
 texture = ExtResource("24_f3ja0")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2140306907]
+layer = 20
+
+[node name="Journal" parent="CanvasLayer" unique_id=942262998 instance=ExtResource("25_7rl8g")]
+visible = false
