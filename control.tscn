@@ -96,6 +96,8 @@ clue_id = "book"
 
 [node name="ClueCard2" parent="CluesContainer" unique_id=614796016 instance=ExtResource("4_fj5cn")]
 layout_mode = 0
+offset_right = 200.0
+offset_bottom = 120.0
 rotation = -0.24958208
 text = "That gun with a bullet
 missing and blood on the floor"

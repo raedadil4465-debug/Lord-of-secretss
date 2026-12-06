@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 GameState="*uid://ktiaos3iyhgk"
 Dialogic="*uid://oqvwoemacg6g"
+SceneManager="*uid://bxf8pbue3ijgo"
 
 [dialogic]
 

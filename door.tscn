@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cpmwl3ef6s6ij"]
+
+[ext_resource type="Script" uid="uid://c08ciyrjdy6ni" path="res://door.gd" id="1_ba8gm"]
+
+[node name="Door" type="Area2D" unique_id=1198751172]
+script = ExtResource("1_ba8gm")

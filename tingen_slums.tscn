@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://d0s7pmuuor5yj"]
+
+[ext_resource type="PackedScene" uid="uid://cpmwl3ef6s6ij" path="res://door.tscn" id="1_0c643"]
+[ext_resource type="PackedScene" uid="uid://c7g4gkj3f70ik" path="res://player.tscn" id="2_n2e68"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pwon3"]
+
+[node name="Tingen_slums" type="Node2D" unique_id=1132550052]
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1930595565]
+position = Vector2(39, 44)
+
+[node name="Door" parent="." unique_id=1198751172 instance=ExtResource("1_0c643")]
+position = Vector2(0, 5)
+target_Scene = "uid://bqdj36ifl4elr"
+target_spawn = "FromStreet"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door" unique_id=1095143195]
+shape = SubResource("CircleShape2D_pwon3")
+
+[node name="Player" parent="." unique_id=543599275 instance=ExtResource("2_n2e68")]

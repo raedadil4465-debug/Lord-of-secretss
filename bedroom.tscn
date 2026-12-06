@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://bqdj36ifl4elr"]
 
-[ext_resource type="PackedScene" uid="uid://c7g4gkj3f70ik" path="res://scenes/player.tscn" id="1_kpde0"]
-[ext_resource type="PackedScene" uid="uid://0tc3hmwhhauq" path="res://scenes/interactable.tscn" id="2_e18cj"]
+[ext_resource type="PackedScene" uid="uid://c7g4gkj3f70ik" path="res://player.tscn" id="1_kpde0"]
+[ext_resource type="PackedScene" uid="uid://0tc3hmwhhauq" path="res://interactable.tscn" id="2_e18cj"]
 [ext_resource type="Texture2D" uid="uid://bx2ee0hcysqvu" path="res://resources/town-map/lpc-victorian-buildings/victorian-mansion.png" id="3_mv7p4"]
 [ext_resource type="Texture2D" uid="uid://cm5q0plmqlbtk" path="res://resources/town-map/lpc-victorian-buildings/victorian-tenement.png" id="4_i3jm5"]
 [ext_resource type="Texture2D" uid="uid://4hfpfytum6uv" path="res://resources/GravewoodManor_Lite/PNG/16/tiles/parquet/tiles_16.png" id="5_vndsm"]
@@ -25,6 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://bsmpujoqdumyy" path="res://resources/town-map/lpc-victorian-buildings/pixel-art-book-icon-for-game-development-free-vector-removebg-preview.png" id="23_vndsm"]
 [ext_resource type="Texture2D" uid="uid://cni60p6444c64" path="res://icon.svg" id="24_f3ja0"]
 [ext_resource type="PackedScene" uid="uid://bnyte0hgk2mtj" path="res://control.tscn" id="25_7rl8g"]
+[ext_resource type="PackedScene" uid="uid://cpmwl3ef6s6ij" path="res://door.tscn" id="26_bjg55"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pwon3"]
 radius = 22.0
@@ -56065,6 +56066,8 @@ sources/1 = SubResource("TileSetAtlasSource_f3ja0")
 [sub_resource type="CircleShape2D" id="CircleShape2D_ckii2"]
 radius = 33.06055
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_jw4st"]
+
 [node name="Bedroom" type="Node2D" unique_id=948353523]
 z_index = -9
 
@@ -56146,3 +56149,14 @@ layer = 20
 
 [node name="Journal" parent="CanvasLayer" unique_id=942262998 instance=ExtResource("25_7rl8g")]
 visible = false
+
+[node name="Door" parent="." unique_id=1198751172 instance=ExtResource("26_bjg55")]
+position = Vector2(81, 6)
+target_Scene = "uid://d0s7pmuuor5yj"
+target_spawn = "FromBedroom"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door" unique_id=2130036252]
+shape = SubResource("CircleShape2D_jw4st")
+
+[node name="FromBedroom" type="Marker2D" parent="." unique_id=1874995923]
+position = Vector2(81, 28)
