@@ -13,4 +13,4 @@ Ferris: A book? It has blood on it.
 			set {clue_book} = true
 		- pick it up
 			set {clue_book} = true
-			set {gun_picked} = true
+			set {clue_gun} = true

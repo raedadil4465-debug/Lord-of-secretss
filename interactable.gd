@@ -24,7 +24,7 @@ func _on_body_exited(body: Node2D) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not player_nearby or Dialogic.current_timeline != null:
 		return
-	if event.is_action_pressed("interact"):
+	if event.is_action_pressed("interact") and player_nearby:
 		get_viewport().set_input_as_handled()
 		if prompt_node:
 			prompt_node.visible = false

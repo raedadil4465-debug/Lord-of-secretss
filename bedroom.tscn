@@ -15030,6 +15030,7 @@ texture_region_size = Vector2i(10, 12)
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7cyqn"]
 texture = ExtResource("21_jg3vr")
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
 [sub_resource type="TileSet" id="TileSet_ckii2"]
 physics_layer_0/collision_layer = 1
@@ -15503,6 +15504,7 @@ sources/0 = SubResource("TileSetAtlasSource_merec")
 radius = 33.06055
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jw4st"]
+radius = 14.0
 
 [node name="Bedroom" type="Node2D" unique_id=948353523]
 z_index = -9
@@ -15586,13 +15588,23 @@ layer = 20
 [node name="Journal" parent="CanvasLayer" unique_id=942262998 instance=ExtResource("25_7rl8g")]
 visible = false
 
-[node name="Door" parent="." unique_id=1198751172 instance=ExtResource("26_bjg55")]
+[node name="Door" parent="." unique_id=1198751172 node_paths=PackedStringArray("prompt_node") instance=ExtResource("26_bjg55")]
 position = Vector2(81, 6)
+prompt_node = NodePath("Label")
 target_Scene = "uid://d0s7pmuuor5yj"
 target_spawn = "FromBedroom"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Door" unique_id=2130036252]
+position = Vector2(-2, 1)
 shape = SubResource("CircleShape2D_jw4st")
+
+[node name="Label" type="Label" parent="Door" unique_id=728010254]
+visible = false
+custom_minimum_size = Vector2(0.05, 0)
+offset_right = 95.0
+offset_bottom = 23.0
+scale = Vector2(0.5, 0.5)
+text = "E to Interact"
 
 [node name="FromBedroom" type="Marker2D" parent="." unique_id=1874995923]
 position = Vector2(81, 28)
